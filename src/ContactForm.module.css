@@ -1,0 +1,211 @@
+.formGrid {
+  background-color: var(--white);
+  border-radius: 1.6rem;
+  padding: var(--spacing-500);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--spacing-200);
+  row-gap: var(--spacing-300);
+}
+
+.formHeading,
+.emailElement,
+.queryElement,
+.messageElement,
+.consentElement,
+.formSubmitButton,
+.submitButton {
+  grid-column: 1 / span 2;
+}
+
+.formHeading {
+  font: var(--tp-heading);
+  letter-spacing: var(--tp-heading-letter-spacing);
+  margin-bottom: var(--spacing-100);
+}
+
+.formLabel {
+  display: inline-block;
+  font: var(--tp-body-sm);
+  margin-bottom: var(--spacing-100);
+}
+
+.formStar {
+  color: var(--green-600);
+  margin-left: var(--spacing-100);
+}
+
+.formInputText,
+.formQueryType {
+  width: 100%;
+  color: inherit;
+  font: var(--tp-body-md-r);
+  border: 0.1rem solid var(--grey-500);
+  border-radius: 0.8rem;
+  padding: var(--spacing-150) var(--spacing-300);
+  transition: border-color 0.2s ease;
+}
+
+.formInputText {
+  cursor: text;
+}
+
+.formInputText:focus {
+  outline: none;
+  border: 0.1rem solid var(--green-600);
+  box-shadow: 0 0 0 1px var(--green-600);
+}
+
+.formInputText:hover,
+.formQueryType:hover,
+.consentRow:hover .consentInput {
+  border-color: var(--green-600);
+}
+
+.inputFirstName,
+.inputLastName {
+  text-transform: capitalize;
+}
+
+.formElement.error .formInputText,
+.formElement.error .formInputBox,
+.formElement.error .formQueryType {
+  border-color: var(--red);
+}
+
+.formElement.error .formInputText:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.formInputBox {
+  border: 0.1rem solid var(--grey-500);
+  accent-color: var(--green-600);
+  cursor: pointer;
+}
+
+.formError {
+  display: none;
+  color: var(--red);
+  font: var(--tp-body-sm);
+  margin-top: var(--spacing-100);
+}
+
+.formElement.error .formError {
+  display: block;
+}
+
+.formQueryTypes {
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.queryElement {
+  border: none;
+}
+
+.formQueryType {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-150);
+  cursor: pointer;
+}
+
+.formQueryType:has(.formInputBox:checked) {
+  background-color: var(--green-200);
+  border: 0.1rem solid var(--green-600);
+}
+
+.messageElement {
+  margin-bottom: var(--spacing-200);
+}
+
+.consentRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-200);
+  margin-bottom: var(--spacing-200);
+}
+
+.consentElement .formLabel {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.submitButton {
+  padding: var(--spacing-200) 0;
+  border-radius: 0.8rem;
+  border: 1px solid transparent;
+  font: var(--tp-body-md-b);
+  color: var(--white);
+  background-color: var(--green-600);
+}
+
+.submitButton:hover,
+.submitButton:active {
+  background-color: var(--grey-900);
+  cursor: pointer;
+}
+
+.successMessage {
+  display: none;
+  position: fixed;
+  top: 2.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 45rem;
+  max-width: 90%;
+  background-color: var(--grey-900);
+  border-radius: 1.2rem;
+  padding: var(--spacing-300);
+  z-index: 1000;
+}
+
+.messageHeader {
+  display: flex;
+  gap: var(--spacing-100);
+  margin-bottom: var(--spacing-100);
+}
+
+.messageTitle {
+  color: var(--white);
+  font: var(--tp-body-md-b);
+}
+
+.messageText {
+  color: var(--green-200);
+  font: var(--tp-body-sm);
+}
+
+.successMessage.active {
+  display: block;
+}
+
+@media (max-width: 24em) {
+  .formGrid {
+    padding: var(--spacing-300);
+    grid-template-columns: 1fr;
+  }
+
+  .formHeading,
+  .emailElement,
+  .queryElement,
+  .messageElement,
+  .consentElement,
+  .formSubmitButton,
+  .submitButton {
+    grid-column: auto;
+  }
+
+  .formQueryTypes {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .formQueryType {
+    width: 100%;
+  }
+}
